@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Assistant - Smart Waste Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-header">
+                <i class="fas fa-recycle"></i>
+            </div>
+            <div class="header-title">
+                <h1>Smart Waste Management v2.0</h1>
+                <p>AI-Powered Proactive City Sanitation</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="location-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Live in Koramangala</span>
+            </div>
+            <div class="system-status-badge">
+                <span class="status-dot status-active"></span>
+                <span>System Active</span>
+            </div>
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="main-nav">
+        <button class="nav-tab" data-page="dashboard">
+            <i class="fas fa-map"></i> Live Map Dashboard
+        </button>
+        <button class="nav-tab" data-page="reporter">
+            <i class="fas fa-flag"></i> Citizen Reporter
+        </button>
+        <button class="nav-tab" data-page="predictions">
+            <i class="fas fa-brain"></i> AI Predictions
+        </button>
+        <button class="nav-tab active" data-page="chatbot">
+            <i class="fas fa-comments"></i> Chatbot Assistant
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content chatbot-content">
+        <div class="chatbot-layout">
+            <!-- Chatbot Intro / Context -->
+            <section class="chatbot-info">
+                <h2><i class="fas fa-comments"></i> WasteAssist Chatbot</h2>
+                <p>Your 24x7 assistant for waste collection, complaints and AI insights.</p>
+
+                <div class="chatbot-highlights">
+                    <div class="highlight-item">
+                        <i class="fas fa-question-circle"></i>
+                        <div>
+                            <h4>Ask about waste issues</h4>
+                            <p>Collection schedules, segregation, reporting rules and more.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-bell"></i>
+                        <div>
+                            <h4>Track your reports</h4>
+                            <p>Get instant status for any complaint ID.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <h4>AI-powered suggestions</h4>
+                            <p>See hotspots, recommended actions and cleaner route tips.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chatbot-faq">
+                    <h3>Quick topics</h3>
+                    <div class="faq-chips">
+                        <button class="chip" data-question="What is today&#39;s collection schedule?">Today&#39;s collection</button>
+                        <button class="chip" data-question="How do I report an overflowing bin?">Report overflow</button>
+                        <button class="chip" data-question="Show me AI hotspots for the next 24 hours.">AI hotspots</button>
+                        <button class="chip" data-question="How can I segregate my household waste?">Segregation tips</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Window -->
+            <section class="chat-window" aria-label="Chatbot conversation">
+                <div class="chat-header">
+                    <div class="chatbot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h2>Koramangala WasteAssist</h2>
+                        <p>Online • Responding with latest AI & city data</p>
+                    </div>
+                </div>
+
+                <div id="chatMessages" class="chat-messages" aria-live="polite">
+                    <div class="message bot">
+                        <div class="message-icon"><i class="fas fa-robot"></i></div>
+                        <div class="message-bubble">
+                            <p>Hi! I&#39;m your Smart Waste Management assistant. I can help you report issues, check complaint status, or explain AI predictions.</p>
+                            <p>Try asking, <strong>&ldquo;What are today&#39;s hotspots?&rdquo;</strong> or share your complaint ID.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-input-area" aria-label="Send a message to the chatbot">
+                    <label class="visually-hidden" for="chatInput">Type your message</label>
+                    <div class="chat-input-wrapper">
+                        <textarea id="chatInput" rows="1" placeholder="Ask about waste collection, complaints, AI predictions..." required></textarea>
+
+                        <!-- Attach / photo help -->
+                        <button type="button" class="chat-attach" id="chatAttach" title="Attach photo">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <input type="file" id="chatFile" accept="image/*" hidden />
+
+                        <button type="button" class="chat-extra" id="chatIdeas" title="Show example prompts">
+                            <i class="fas fa-magic"></i>
+                        </button>
+                        <button type="submit" class="chat-send" title="Send message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="chatIdeasPanel" class="chat-ideas" hidden>
+                    <p>Try one of these:</p>
+                    <ul>
+                        <li>What is the response time in my area?</li>
+                        <li>Show me nearby overflowing bins.</li>
+                        <li>How do I dispose of e‑waste?</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="chatbot.js"></script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

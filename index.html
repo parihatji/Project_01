@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Waste Management - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="backend" content="/api">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-left">
+            <div class="login-branding">
+                <div class="logo-container">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <h1>Smart Waste Management v2.0</h1>
+                <p class="tagline">AI-Powered Proactive City Sanitation</p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Real-time Monitoring</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-brain"></i>
+                        <span>AI Predictions</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Smart Route Optimization</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <span>Citizen Engagement</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-form-container">
+                <h2>Welcome Back</h2>
+                <p class="login-subtitle">Login to access your dashboard</p>
+                
+                <form id="loginForm" class="login-form" data-api="/api/auth">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                            <div class="input-with-icon">
+                                <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+                            </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" required>
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    
+                    <div class="user-type-selector">
+                        <p>Login as:</p>
+                        <div class="user-types">
+                            <label class="user-type">
+                                <input type="radio" name="userType" value="citizen" checked>
+                                <span><i class="fas fa-user"></i> Citizen</span>
+                            </label>
+                            <label class="user-type">
+                                <input type="radio" name="userType" value="staff">
+                                <span><i class="fas fa-user-tie"></i> Municipal Staff</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#" id="registerLink">Register Now</a></p>
+                </div>
+                
+                <div class="system-status-login">
+                    <div class="status-item">
+                        <span class="status-dot status-active"></span>
+                        <span>System Active</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-dot status-synced"></span>
+                        <span>Data Synced</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="registerForm" class="register-form" data-api="/api/auth">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <input type="tel" id="regPhone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <div class="form-group">
+                    <label for="regUserType">User Type</label>
+                    <select id="regUserType" required>
+                        <option value="citizen">Citizen</option>
+                        <option value="staff">Municipal Staff</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Server-side auth required: run the server (server.js) and open the app via http://localhost:3000 -->
+    <script src="login.js"></script>
+</body>
+</html>

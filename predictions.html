@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Predictions - Smart Waste Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link id="predictionsJsonUrl" href="/data/predictions.json">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-header">
+                <i class="fas fa-recycle"></i>
+            </div>
+            <div class="header-title">
+                <h1>Smart Waste Management v2.0</h1>
+                <p>AI-Powered Proactive City Sanitation</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="location-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Live in Koramangala</span>
+            </div>
+            <div class="system-status-badge">
+                <span class="status-dot status-active"></span>
+                <span>System Active</span>
+            </div>
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="main-nav">
+        <button class="nav-tab" data-page="dashboard">
+            <i class="fas fa-map"></i> Live Map Dashboard
+        </button>
+        <button class="nav-tab" data-page="reporter">
+            <i class="fas fa-flag"></i> Citizen Reporter
+        </button>
+        <button class="nav-tab active" data-page="predictions">
+            <i class="fas fa-brain"></i> AI Predictions
+        </button>
+        <button class="nav-tab" data-page="chatbot">
+            <i class="fas fa-comments"></i> Chatbot Assistant
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content predictions-content">
+        <!-- AI Model Stats -->
+        <div class="ai-stats-grid">
+            <div class="ai-stat-card primary">
+                <div class="ai-stat-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="ai-stat-content">
+                    <h3>Model Accuracy</h3>
+                    <div class="ai-stat-value">87%</div>
+                    <div class="ai-stat-detail">Model v2.1 • Last trained: 2 days ago</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 87%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-stat-card">
+                <div class="ai-stat-header">
+                    <i class="fas fa-brain"></i>
+                    <h4>Predictions Made</h4>
+                </div>
+                <div class="ai-stat-value-small">2,847</div>
+                <div class="ai-stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 23% this week
+                </div>
+            </div>
+
+            <div class="ai-stat-card">
+                <div class="ai-stat-header">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Predictions Verified</h4>
+                </div>
+                <div class="ai-stat-value-small">2,480</div>
+                <div class="ai-stat-change positive">
+                    <i class="fas fa-check"></i> 87% accuracy rate
+                </div>
+            </div>
+
+            <div class="ai-stat-card">
+                <div class="ai-stat-header">
+                    <i class="fas fa-save"></i>
+                    <h4>Prevented Issues</h4>
+                </div>
+                <div class="ai-stat-value-small">1,923</div>
+                <div class="ai-stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 68% success rate
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Prediction Content -->
+        <div class="predictions-layout">
+            <!-- Heatmap Section -->
+            <div class="heatmap-section">
+                <div class="section-header-bar">
+                    <div>
+                        <h2><i class="fas fa-fire"></i> AI Overflow Prediction Heatmap</h2>
+                        <p>High-risk locations for the next 24 hours</p>
+                    </div>
+                    <div class="header-controls">
+                        <select id="forecastWindow" class="forecast-select">
+                            <option value="6h">Next 6 Hours</option>
+                            <option value="12h">Next 12 Hours</option>
+                            <option value="24h" selected>Next 24 Hours</option>
+                            <option value="48h">Next 48 Hours</option>
+                            <option value="7d">Next 7 Days</option>
+                        </select>
+                        <button class="btn-icon" id="refreshPredictions">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <div id="predStatus" class="pred-status" style="margin-left:12px; font-size:0.9rem; color:#444">Last updated: never</div>
+                    </div>
+                </div>
+
+                <div id="predictionMap" class="prediction-map"></div>
+
+                <div class="heatmap-legend">
+                    <h4>Risk Level</h4>
+                    <div class="heatmap-gradient">
+                        <span class="gradient-label">Low</span>
+                        <div class="gradient-bar"></div>
+                        <span class="gradient-label">High</span>
+                    </div>
+                    <div class="risk-categories">
+                        <div class="risk-item">
+                            <span class="risk-dot low"></span>
+                            <span>Low (0-30%)</span>
+                        </div>
+                        <div class="risk-item">
+                            <span class="risk-dot medium"></span>
+                            <span>Medium (30-60%)</span>
+                        </div>
+                        <div class="risk-item">
+                            <span class="risk-dot high"></span>
+                            <span>High (60-85%)</span>
+                        </div>
+                        <div class="risk-item">
+                            <span class="risk-dot critical"></span>
+                            <span>Critical (85%+)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictions Sidebar -->
+            <div class="predictions-sidebar">
+                <!-- High Priority Predictions -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> High Priority Locations</h3>
+                    <div class="prediction-list">
+                        <div class="prediction-item critical">
+                            <div class="prediction-header">
+                                <span class="risk-badge critical">Critical</span>
+                                <span class="confidence">92% confidence</span>
+                            </div>
+                            <h4>Ejipura Main Junction</h4>
+                            <div class="prediction-details">
+                                <div class="detail-row">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Expected in 3-5 hours</span>
+                                </div>
+                                <div class="detail-row">
+                                    <i class="fas fa-dumpster"></i>
+                                    <span>4 bins affected</span>
+                                </div>
+                                <div class="detail-row">
+                                    <i class="fas fa-users"></i>
+                                    <span>High foot traffic area</span>
+                                </div>
+                            </div>
+                            <div class="prediction-actions">
+                                <button class="btn-small btn-red">
+                                    <i class="fas fa-truck"></i> Dispatch
+                                </button>
+                                <button class="btn-small btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prediction-item high">
+                            <div class="prediction-header">
+                                <span class="risk-badge high">High</span>
+                                <span class="confidence">85% confidence</span>
+                            </div>
+                            <h4>Koramangala 5th Block</h4>
+                            <div class="prediction-details">
+                                <div class="detail-row">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Expected in 6-8 hours</span>
+                                </div>
+                                <div class="detail-row">
+                                    <i class="fas fa-dumpster"></i>
+                                    <span>2 bins affected</span>
+                                </div>
+                                <div class="detail-row">
+                                    <i class="fas fa-store"></i>
+                                    <span>Commercial area</span>
+                                </div>
+                            </div>
+                            <div class="prediction-actions">
+                                <button class="btn-small btn-orange">
+                                    <i class="fas fa-clock"></i> Schedule
+                                </button>
+                                <button class="btn-small btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="prediction-item medium">
+                            <div class="prediction-header">
+                                <span class="risk-badge medium">Medium</span>
+                                <span class="confidence">78% confidence</span>
+                            </div>
+                            <h4>Koramangala 7th Block</h4>
+                            <div class="prediction-details">
+                                <div class="detail-row">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Expected in 10-12 hours</span>
+                                </div>
+                                <div class="detail-row">
+                                    <i class="fas fa-dumpster"></i>
+                                    <span>3 bins affected</span>
+                                </div>
+                                <div class="detail-row">
+                                    <i class="fas fa-home"></i>
+                                    <span>Residential area</span>
+                                </div>
+                            </div>
+                            <div class="prediction-actions">
+                                <button class="btn-small btn-blue">
+                                    <i class="fas fa-eye"></i> Monitor
+                                </button>
+                                <button class="btn-small btn-secondary">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Performance -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-line"></i> Model Performance</h3>
+                    <div class="performance-chart">
+                        <div class="performance-item">
+                            <div class="performance-label">Precision</div>
+                            <div class="performance-bar-container">
+                                <div class="performance-bar" style="width: 89%"></div>
+                                <span class="performance-value">89%</span>
+                            </div>
+                        </div>
+                        <div class="performance-item">
+                            <div class="performance-label">Recall</div>
+                            <div class="performance-bar-container">
+                                <div class="performance-bar" style="width: 84%"></div>
+                                <span class="performance-value">84%</span>
+                            </div>
+                        </div>
+                        <div class="performance-item">
+                            <div class="performance-label">F1 Score</div>
+                            <div class="performance-bar-container">
+                                <div class="performance-bar" style="width: 86%"></div>
+                                <span class="performance-value">86%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilot Results -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-flask"></i> Pilot Program Results</h3>
+                    <div class="pilot-results">
+                        <div class="pilot-metric">
+                            <div class="pilot-icon green">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="pilot-content">
+                                <div class="pilot-value">68%</div>
+                                <div class="pilot-label">Reduction in overflows</div>
+                            </div>
+                        </div>
+                        <div class="pilot-metric">
+                            <div class="pilot-icon blue">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="pilot-content">
+                                <div class="pilot-value">73%</div>
+                                <div class="pilot-label">Faster response times</div>
+                            </div>
+                        </div>
+                        <div class="pilot-metric">
+                            <div class="pilot-icon purple">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="pilot-content">
+                                <div class="pilot-value">₹8.2L</div>
+                                <div class="pilot-label">Cost savings/month</div>
+                            </div>
+                        </div>
+                        <div class="pilot-metric">
+                            <div class="pilot-icon orange">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <div class="pilot-content">
+                                <div class="pilot-value">92%</div>
+                                <div class="pilot-label">Citizen satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-lightbulb"></i> AI Insights</h3>
+                    <div class="insights-list">
+                        <div class="insight-item">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Peak overflow risk occurs between 6 PM - 9 PM in commercial areas</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Weekend predictions show 34% higher risk in residential zones</p>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Weather forecast indicates potential delays in collection routes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction Timeline -->
+        <div class="prediction-timeline-section">
+            <h3><i class="fas fa-calendar-alt"></i> 24-Hour Prediction Timeline</h3>
+            <div class="timeline-container">
+                <div class="timeline-item" data-time="now">
+                    <div class="timeline-marker current"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-time">Now</span>
+                        <span class="timeline-status">7 Active Issues</span>
+                    </div>
+                </div>
+                <div class="timeline-item" data-time="3h">
+                    <div class="timeline-marker critical"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-time">+3-5h</span>
+                        <span class="timeline-status">Critical: Ejipura Junction</span>
+                    </div>
+                </div>
+                <div class="timeline-item" data-time="6h">
+                    <div class="timeline-marker high"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-time">+6-8h</span>
+                        <span class="timeline-status">High: 5th Block</span>
+                    </div>
+                </div>
+                <div class="timeline-item" data-time="10h">
+                    <div class="timeline-marker medium"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-time">+10-12h</span>
+                        <span class="timeline-status">Medium: 7th Block</span>
+                    </div>
+                </div>
+                <div class="timeline-item" data-time="18h">
+                    <div class="timeline-marker low"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-time">+18-20h</span>
+                        <span class="timeline-status">Low: Multiple zones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="predictions.js"></script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

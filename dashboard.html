@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Map Dashboard - Smart Waste Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-header">
+                <i class="fas fa-recycle"></i>
+            </div>
+            <div class="header-title">
+                <h1>Smart Waste Management v2.0</h1>
+                <p>AI-Powered Proactive City Sanitation</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="location-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Live in Koramangala</span>
+            </div>
+            <div class="system-status-badge">
+                <span class="status-dot status-active"></span>
+                <span>System Active</span>
+            </div>
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="main-nav">
+        <button class="nav-tab active" data-page="dashboard">
+            <i class="fas fa-map"></i> Live Map Dashboard
+        </button>
+        <button class="nav-tab" data-page="reporter">
+            <i class="fas fa-flag"></i> Citizen Reporter
+        </button>
+        <button class="nav-tab" data-page="predictions">
+            <i class="fas fa-brain"></i> AI Predictions
+        </button>
+        <button class="nav-tab" data-page="chatbot">
+            <i class="fas fa-comments"></i> Chatbot Assistant
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon red-bg">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Active Issues</h3>
+                    <div class="stat-value">7</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-down"></i> 65% reduction
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange-bg">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>AI Hotspots</h3>
+                    <div class="stat-value">12</div>
+                    <div class="stat-subtitle">Next 24h</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green-bg">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Avg Response</h3>
+                    <div class="stat-value">1.8h</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-down"></i> 73% faster
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue-bg">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Trucks Active</h3>
+                    <div class="stat-value">6</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 20% ops
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple-bg">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>AI Accuracy</h3>
+                    <div class="stat-value">87%</div>
+                    <div class="stat-subtitle">Model v2.1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map and Sidebar Container -->
+        <div class="map-container-wrapper">
+            <!-- Map Section -->
+            <div class="map-section">
+                <div class="map-header">
+                    <h2>Live Koramangala Map</h2>
+                    <p>Real-time waste management overview</p>
+                </div>
+                <div class="map-filters">
+                    <button class="filter-btn active" data-filter="complaints">
+                        <i class="fas fa-flag"></i> Complaints
+                    </button>
+                    <button class="filter-btn active" data-filter="predictions">
+                        <i class="fas fa-brain"></i> AI Predictions
+                    </button>
+                    <button class="filter-btn active" data-filter="trucks">
+                        <i class="fas fa-truck"></i> Trucks
+                    </button>
+                </div>
+                <div id="map" class="leaflet-map"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-marker complaint-marker"></span>
+                        <span>Complaints</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker prediction-marker"></span>
+                        <span>AI Predictions</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker truck-marker"></span>
+                        <span>Trucks</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker bin-marker"></span>
+                        <span>Bins</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Profile Quick Access -->
+                <div class="sidebar-section profile-quick">
+                    <h3>Profile</h3>
+                    <div class="profile-mini">
+                        <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+                        <div class="profile-meta">
+                            <div id="profileName">Guest</div>
+                            <div id="profileEmail">Not signed in</div>
+                        </div>
+                        <div class="profile-actions">
+                            <button id="editProfileBtn" class="btn-small btn-blue">Edit</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Priority Queue -->
+                <div class="sidebar-section">
+                    <h3>Priority Queue</h3>
+                    <div class="priority-list">
+                        <div class="priority-item critical">
+                            <div class="priority-header">
+                                <span class="priority-badge critical">Critical</span>
+                                <button class="btn-small btn-red">View</button>
+                            </div>
+                            <div class="priority-content">
+                                <p class="priority-location">Ejipura Main Junction</p>
+                                <p class="priority-time">2h ago</p>
+                            </div>
+                        </div>
+
+                        <div class="priority-item alert">
+                            <div class="priority-header">
+                                <span class="priority-badge alert">AI Alert</span>
+                                <button class="btn-small btn-orange">View</button>
+                            </div>
+                            <div class="priority-content">
+                                <p class="priority-location">Koramangala 5th Block</p>
+                                <p class="priority-time">Predicted: 4h</p>
+                            </div>
+                        </div>
+
+                        <div class="priority-item progress">
+                            <div class="priority-header">
+                                <span class="priority-badge progress">In Progress</span>
+                                <button class="btn-small btn-blue">Track</button>
+                            </div>
+                            <div class="priority-content">
+                                <p class="priority-location">Ejipura Main Road</p>
+                                <p class="priority-time">Truck en route</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="sidebar-section">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn green">
+                            <i class="fas fa-truck"></i>
+                            Dispatch Nearest Truck
+                        </button>
+                        <button class="action-btn purple">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh AI Predictions
+                        </button>
+                        <button class="action-btn blue">
+                            <i class="fas fa-file-alt"></i>
+                            Generate Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <!-- Real-time Feed -->
+                <div class="sidebar-section">
+                    <h3>Real-time Feed</h3>
+                    <div id="realtimeLog" class="realtime-log">
+                        <div class="realtime-empty">No events yet</div>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="sidebar-section">
+                    <h3>System Status</h3>
+                    <div class="status-list">
+                        <div class="status-row">
+                            <span>AI Model</span>
+                            <div class="status-indicator">
+                                <span class="status-dot status-online"></span>
+                                <span>Online</span>
+                            </div>
+                        </div>
+                        <div class="status-row">
+                            <span>GPS Tracking</span>
+                            <div class="status-indicator">
+                                <span class="status-dot status-active"></span>
+                                <span>Active</span>
+                            </div>
+                        </div>
+                        <div class="status-row">
+                            <span>Citizen App</span>
+                            <div class="status-indicator">
+                                <span class="status-dot status-connected"></span>
+                                <span>Connected</span>
+                            </div>
+                        </div>
+                        <div class="status-row">
+                            <span>Data Sync</span>
+                            <div class="status-indicator">
+                                <span class="status-dot status-syncing"></span>
+                                <span>Syncing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="shared-nav.js"></script>
+    
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" id="closeProfileModal">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="pfName">Full Name</label>
+                    <input type="text" id="pfName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="pfEmail">Email</label>
+                    <input type="email" id="pfEmail" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="pfPhone">Phone</label>
+                    <input type="tel" id="pfPhone" placeholder="Phone number">
+                </div>
+                <div class="form-group">
+                    <label for="pfType">User Type</label>
+                    <select id="pfType">
+                        <option value="citizen">Citizen</option>
+                        <option value="staff">Municipal Staff</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancelProfile" class="btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

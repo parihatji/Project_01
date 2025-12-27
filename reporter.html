@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Reporter - Smart Waste Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-header">
+                <i class="fas fa-recycle"></i>
+            </div>
+            <div class="header-title">
+                <h1>Smart Waste Management v2.0</h1>
+                <p>AI-Powered Proactive City Sanitation</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="location-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Live in Koramangala</span>
+            </div>
+            <div class="system-status-badge">
+                <span class="status-dot status-active"></span>
+                <span>System Active</span>
+            </div>
+            <div class="user-profile">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="main-nav">
+        <button class="nav-tab" data-page="dashboard">
+            <i class="fas fa-map"></i> Live Map Dashboard
+        </button>
+        <button class="nav-tab active" data-page="reporter">
+            <i class="fas fa-flag"></i> Citizen Reporter
+        </button>
+        <button class="nav-tab" data-page="predictions">
+            <i class="fas fa-brain"></i> AI Predictions
+        </button>
+        <button class="nav-tab" data-page="chatbot">
+            <i class="fas fa-comments"></i> Chatbot Assistant
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content reporter-content">
+        <div class="reporter-container">
+            <!-- Report Form Section -->
+            <div class="reporter-form-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-flag"></i> Report a Waste Issue</h2>
+                    <p>Help us keep Koramangala clean by reporting waste management issues</p>
+                </div>
+
+                <form id="reportForm" class="report-form">
+                    <!-- Location Selection -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                        <div class="form-group">
+                            <label for="reportAddress">Address / Location</label>
+                            <input type="text" id="reportAddress" placeholder="Enter address or click on map" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reportWard">Ward</label>
+                                <select id="reportWard" required>
+                                    <option value="">Select Ward</option>
+                                    <option value="koramangala-1">Koramangala 1st Block</option>
+                                    <option value="koramangala-2">Koramangala 2nd Block</option>
+                                    <option value="koramangala-3">Koramangala 3rd Block</option>
+                                    <option value="koramangala-4">Koramangala 4th Block</option>
+                                    <option value="koramangala-5">Koramangala 5th Block</option>
+                                    <option value="koramangala-6">Koramangala 6th Block</option>
+                                    <option value="koramangala-7">Koramangala 7th Block</option>
+                                    <option value="ejipura">Ejipura</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="reportLandmark">Landmark (Optional)</label>
+                                <input type="text" id="reportLandmark" placeholder="Nearby landmark">
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn-secondary" id="useCurrentLocation">
+                            <i class="fas fa-crosshairs"></i> Use Current Location
+                        </button>
+                    </div>
+
+                    <!-- Issue Details -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-clipboard-list"></i> Issue Details</h3>
+                        <div class="form-group">
+                            <label for="issueType">Issue Type</label>
+                            <select id="issueType" required>
+                                <option value="">Select Issue Type</option>
+                                <option value="bin-overflow">Bin Overflow</option>
+                                <option value="missed-collection">Missed Collection</option>
+                                <option value="illegal-dumping">Illegal Dumping</option>
+                                <option value="bin-damage">Damaged Bin</option>
+                                <option value="street-litter">Street Litter</option>
+                                <option value="odor">Odor Issue</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="issueDescription">Description</label>
+                            <textarea id="issueDescription" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+                            <span class="char-count">0 / 500</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Urgency Level</label>
+                            <div class="urgency-selector">
+                                <label class="urgency-option">
+                                    <input type="radio" name="urgency" value="low">
+                                    <span class="urgency-badge low">
+                                        <i class="fas fa-circle"></i> Low
+                                    </span>
+                                </label>
+                                <label class="urgency-option">
+                                    <input type="radio" name="urgency" value="medium" checked>
+                                    <span class="urgency-badge medium">
+                                        <i class="fas fa-circle"></i> Medium
+                                    </span>
+                                </label>
+                                <label class="urgency-option">
+                                    <input type="radio" name="urgency" value="high">
+                                    <span class="urgency-badge high">
+                                        <i class="fas fa-circle"></i> High
+                                    </span>
+                                </label>
+                                <label class="urgency-option">
+                                    <input type="radio" name="urgency" value="critical">
+                                    <span class="urgency-badge critical">
+                                        <i class="fas fa-circle"></i> Critical
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-camera"></i> Photo Evidence (Optional)</h3>
+                        <div class="photo-upload-area">
+                            <input type="file" id="photoUpload" accept="image/*" multiple hidden>
+                            <label for="photoUpload" class="upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload or drag photos here</span>
+                                <small>Supports: JPG, PNG, HEIC (Max 5 photos, 5MB each)</small>
+                            </label>
+                            <div id="photoPreview" class="photo-preview"></div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Contact Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reportName">Your Name</label>
+                                <input type="text" id="reportName" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reportPhone">Phone Number</label>
+                                <input type="tel" id="reportPhone" placeholder="Enter phone number" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportEmail">Email (Optional)</label>
+                            <input type="email" id="reportEmail" placeholder="Enter email for updates">
+                        </div>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notifyUpdates" checked>
+                            <span>Send me updates about this report</span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="resetForm">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Report Submitted Successfully!</h3>
+                    <p>Your report has been received and will be processed by our AI system.</p>
+                    <p><strong>Report ID:</strong> <span id="reportId"></span></p>
+                    <button class="btn-primary" id="submitAnother">Submit Another Report</button>
+                </div>
+            </div>
+
+            <!-- Map and Recent Reports -->
+            <div class="reporter-sidebar">
+                <!-- Location Map -->
+                <div class="sidebar-section">
+                    <h3>Select Location on Map</h3>
+                    <div id="reporterMap" class="reporter-map"></div>
+                    <p class="map-instruction">
+                        <i class="fas fa-info-circle"></i> Click on the map to mark issue location
+                    </p>
+                </div>
+
+                <!-- Recent Reports -->
+                <div class="sidebar-section">
+                    <h3>Your Recent Reports</h3>
+                    <div class="recent-reports">
+                        <div class="recent-report-item">
+                            <div class="report-status pending">Pending</div>
+                            <p class="report-title">Bin Overflow</p>
+                            <p class="report-location"><i class="fas fa-map-marker-alt"></i> Koramangala 5th Block</p>
+                            <p class="report-date">2 hours ago</p>
+                        </div>
+                        <div class="recent-report-item">
+                            <div class="report-status in-progress">In Progress</div>
+                            <p class="report-title">Missed Collection</p>
+                            <p class="report-location"><i class="fas fa-map-marker-alt"></i> Ejipura Main Road</p>
+                            <p class="report-date">1 day ago</p>
+                        </div>
+                        <div class="recent-report-item">
+                            <div class="report-status resolved">Resolved</div>
+                            <p class="report-title">Street Litter</p>
+                            <p class="report-location"><i class="fas fa-map-marker-alt"></i> Koramangala 3rd Block</p>
+                            <p class="report-date">3 days ago</p>
+                        </div>
+                    </div>
+                    <button class="btn-secondary full-width">View All Reports</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="sidebar-section">
+                    <h3>Community Impact</h3>
+                    <div class="impact-stats">
+                        <div class="impact-item">
+                            <div class="impact-value">127</div>
+                            <div class="impact-label">Reports This Week</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-value">89%</div>
+                            <div class="impact-label">Resolution Rate</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-value">2.3h</div>
+                            <div class="impact-label">Avg Response Time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="reporter.js"></script>
+    <script src="shared-nav.js"></script>
+</body>
+</html>

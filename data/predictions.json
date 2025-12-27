@@ -1,0 +1,246 @@
+{
+  "generated_at": "2025-12-11T20:41:05.075Z",
+  "window_days": 7,
+  "areas": [
+    {
+      "area": "Koramangala",
+      "window_start": "2025-01-23",
+      "window_end": "2025-01-29",
+      "reports_total": 107,
+      "reports_avg_per_day": 15.29,
+      "severity_score": 0.706,
+      "dominant_status": "Good",
+      "samples": [
+        {
+          "date": "2025-01-30",
+          "reports_submitted": 30,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-29",
+          "reports_submitted": 0,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-28",
+          "reports_submitted": 3,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-27",
+          "reports_submitted": 23,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-26",
+          "reports_submitted": 1,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-25",
+          "reports_submitted": 49,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-24",
+          "reports_submitted": 1,
+          "hotspot_status": "Good"
+        }
+      ],
+      "lat": 12.9352,
+      "lon": 77.6245
+    },
+    {
+      "area": "HSR Layout",
+      "window_start": "2025-01-23",
+      "window_end": "2025-01-29",
+      "reports_total": 165,
+      "reports_avg_per_day": 23.57,
+      "severity_score": 0.536,
+      "dominant_status": "Good",
+      "samples": [
+        {
+          "date": "2025-01-30",
+          "reports_submitted": 44,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-29",
+          "reports_submitted": 28,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-28",
+          "reports_submitted": 7,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-27",
+          "reports_submitted": 28,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-26",
+          "reports_submitted": 33,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-25",
+          "reports_submitted": 10,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-24",
+          "reports_submitted": 15,
+          "hotspot_status": "Good"
+        }
+      ],
+      "lat": null,
+      "lon": null
+    },
+    {
+      "area": "BTM Layout",
+      "window_start": "2025-01-23",
+      "window_end": "2025-01-29",
+      "reports_total": 211,
+      "reports_avg_per_day": 30.14,
+      "severity_score": 0.727,
+      "dominant_status": "Mild",
+      "samples": [
+        {
+          "date": "2025-01-30",
+          "reports_submitted": 46,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-29",
+          "reports_submitted": 7,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-28",
+          "reports_submitted": 57,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-27",
+          "reports_submitted": 21,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-26",
+          "reports_submitted": 20,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-25",
+          "reports_submitted": 27,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-24",
+          "reports_submitted": 33,
+          "hotspot_status": "Mild"
+        }
+      ],
+      "lat": null,
+      "lon": null
+    },
+    {
+      "area": "Indiranagar",
+      "window_start": "2025-01-23",
+      "window_end": "2025-01-29",
+      "reports_total": 265,
+      "reports_avg_per_day": 37.86,
+      "severity_score": 0.751,
+      "dominant_status": "Severe",
+      "samples": [
+        {
+          "date": "2025-01-30",
+          "reports_submitted": 54,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-29",
+          "reports_submitted": 30,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-28",
+          "reports_submitted": 58,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-27",
+          "reports_submitted": 32,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-26",
+          "reports_submitted": 56,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-25",
+          "reports_submitted": 18,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-24",
+          "reports_submitted": 17,
+          "hotspot_status": "Good"
+        }
+      ],
+      "lat": null,
+      "lon": null
+    },
+    {
+      "area": "Jayanagar",
+      "window_start": "2025-01-23",
+      "window_end": "2025-01-29",
+      "reports_total": 236,
+      "reports_avg_per_day": 33.71,
+      "severity_score": 0.797,
+      "dominant_status": "Severe",
+      "samples": [
+        {
+          "date": "2025-01-30",
+          "reports_submitted": 1,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-29",
+          "reports_submitted": 55,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-28",
+          "reports_submitted": 17,
+          "hotspot_status": "Good"
+        },
+        {
+          "date": "2025-01-27",
+          "reports_submitted": 60,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-26",
+          "reports_submitted": 43,
+          "hotspot_status": "Severe"
+        },
+        {
+          "date": "2025-01-25",
+          "reports_submitted": 25,
+          "hotspot_status": "Mild"
+        },
+        {
+          "date": "2025-01-24",
+          "reports_submitted": 35,
+          "hotspot_status": "Mild"
+        }
+      ],
+      "lat": null,
+      "lon": null
+    }
+  ]
+}
